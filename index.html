@@ -3,9 +3,350 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compteur Noël et Nouvel An</title>
+  <meta name="description" content="Une page de Noël avec deux compteurs dynamiques avant Noël et le Nouvel An.">
+  <title>Noël & Nouvel An — Les compteurs</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #fde68a;
+      --card-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.35), transparent 32rem),
+        radial-gradient(circle at 85% 20%, rgba(5, 150, 105, 0.28), transparent 30rem),
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.25), transparent 35rem),
+        linear-gradient(145deg, #071426 0%, #101d35 48%, #1b1230 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    .page {
+      position: relative;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .hero {
+      max-width: 780px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .countdowns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 32px;
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.72);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 220px;
+      height: 220px;
+      top: -120px;
+      right: -80px;
+      border-radius: 50%;
+      filter: blur(8px);
+    }
+
+    .card-christmas::after {
+      background: rgba(220, 38, 38, 0.35);
+    }
+
+    .card-new-year::after {
+      background: rgba(37, 99, 235, 0.35);
+    }
+
+    .card-icon {
+      display: inline-block;
+      font-size: 3rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .card-new-year .card-icon {
+      animation-delay: -2s;
+    }
+
+    .card-kicker {
+      margin: 18px 0 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .target {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: var(--gold);
+      font-weight: 650;
+      text-transform: capitalize;
+    }
+
+    .time {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .unit {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 17px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .value {
+      font-size: clamp(1.55rem, 5vw, 2.35rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      margin: 32px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(3deg);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .page {
+        padding: 40px 16px;
+      }
+
+      .card {
+        padding: 24px 18px;
+      }
+
+      .time {
+        gap: 6px;
+      }
+
+      .unit {
+        padding: 14px 4px;
+      }
+
+      .label {
+        font-size: 0.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-icon {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Page en construction</h1>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">✦ Féerie de fin d’année ✦</p>
+      <h1>Noël <span>&</span> Nouvel An</h1>
+      <p class="intro">Deux moments magiques approchent. Prépare tes cadeaux, ton sapin et ton plus beau bonnet de fête !</p>
+    </header>
+
+    <section class="countdowns" aria-label="Comptages avant Noël et le Nouvel An">
+      <article class="card card-christmas" id="christmas">
+        <div class="card-icon" aria-hidden="true">🎄</div>
+        <p class="card-kicker">Prochain rendez-vous</p>
+        <h2>Noël</h2>
+        <p class="target" data-target></p>
+        <div class="time" role="timer" aria-live="off" aria-label="Temps restant avant Noël">
+          <div class="unit">
+            <span class="value" data-unit="days">00</span>
+            <span class="label">Jours</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="hours">00</span>
+            <span class="label">Heures</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="minutes">00</span>
+            <span class="label">Minutes</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="seconds">00</span>
+            <span class="label">Secondes</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-new-year" id="new-year">
+        <div class="card-icon" aria-hidden="true">🎆</div>
+        <p class="card-kicker">Prochain rendez-vous</p>
+        <h2>Nouvel An</h2>
+        <p class="target" data-target></p>
+        <div class="time" role="timer" aria-live="off" aria-label="Temps restant avant le Nouvel An">
+          <div class="unit">
+            <span class="value" data-unit="days">00</span>
+            <span class="label">Jours</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="hours">00</span>
+            <span class="label">Heures</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="minutes">00</span>
+            <span class="label">Minutes</span>
+          </div>
+          <div class="unit">
+            <span class="value" data-unit="seconds">00</span>
+            <span class="label">Secondes</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer">Échéances calculées à minuit, selon l’heure locale de ton appareil. <span aria-hidden="true">❄️</span></p>
+  </main>
+
+  <script>
+    const configs = [
+      { id: 'christmas', month: 11, day: 25 },
+      { id: 'new-year', month: 0, day: 1 }
+    ];
+
+    function nextOccurrence(month, day) {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), month, day, 0, 0, 0, 0);
+      if (target.getTime() < now.getTime()) {
+        target = new Date(now.getFullYear() + 1, month, day, 0, 0, 0, 0);
+      }
+      return target;
+    }
+
+    const counters = configs.map(config => {
+      const root = document.getElementById(config.id);
+      return { ...config, root, target: nextOccurrence(config.month, config.day) };
+    });
+
+    function updateCounter(counter) {
+      const now = new Date();
+      if (counter.target.getTime() < now.getTime()) {
+        counter.target = nextOccurrence(counter.month, counter.day);
+      }
+
+      const distance = Math.max(counter.target.getTime() - now.getTime(), 0);
+      const values = {
+        days: Math.floor(distance / 86400000),
+        hours: Math.floor(distance / 3600000) % 24,
+        minutes: Math.floor(distance / 60000) % 60,
+        seconds: Math.floor(distance / 1000) % 60
+      };
+
+      for (const [unit, value] of Object.entries(values)) {
+        counter.root.querySelector(`[data-unit="${unit}"]`).textContent = String(value).padStart(2, '0');
+      }
+
+      counter.root.querySelector('[data-target]').textContent = counter.target.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function updateAll() {
+      counters.forEach(updateCounter);
+    }
+
+    updateAll();
+    setInterval(updateAll, 1000);
+  </script>
 </body>
 </html>
