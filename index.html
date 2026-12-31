@@ -133,6 +133,27 @@
       --on-accent: #1e293b;
     }
 
+    html[data-theme="noir-or"] {
+      --text: #fff8dc;
+      --muted: #d4af37;
+      --gold: #ffd700;
+      --card-border: rgba(255, 215, 0, 0.45);
+      --bg-1: #000000;
+      --bg-2: #0a0a0a;
+      --bg-3: #1a1305;
+      --glow-1: rgba(255, 215, 0, 0.22);
+      --glow-2: rgba(255, 193, 7, 0.18);
+      --glow-3: rgba(255, 234, 138, 0.16);
+      --card-bg: rgba(0, 0, 0, 0.92);
+      --menu-bg: rgba(0, 0, 0, 0.94);
+      --unit-bg: rgba(255, 215, 0, 0.08);
+      --unit-border: rgba(255, 215, 0, 0.35);
+      --card-radius: 48px 12px 48px 12px;
+      --unit-radius: 24px 48px 24px 48px;
+      --unit-clip: none;
+      --on-accent: #000000;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -320,6 +341,12 @@
     .dot-crystal {
       background: #c4b5fd;
       clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    }
+
+    .dot-noir-or {
+      border: 1px solid #ffd700;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #000000 50%, #ffd700 50%);
     }
 
     .countdowns {
@@ -827,6 +854,7 @@
       <button class="menu-button theme-button" type="button" data-theme-choice="sunset" aria-pressed="false"><span class="theme-dot dot-sunset"></span>Sunset</button>
       <button class="menu-button theme-button" type="button" data-theme-choice="neon" aria-pressed="false"><span class="theme-dot dot-neon"></span>Neon</button>
       <button class="menu-button theme-button" type="button" data-theme-choice="crystal" aria-pressed="false"><span class="theme-dot dot-crystal"></span>Cristal</button>
+      <button class="menu-button theme-button" type="button" data-theme-choice="noir-or" aria-pressed="false"><span class="theme-dot dot-noir-or"></span>Noir &amp; Or</button>
     </div>
 
     <section class="countdowns" aria-label="Comptages avant Noël et le Nouvel An">
@@ -967,7 +995,7 @@
     });
 
     const themeButtons = document.querySelectorAll('[data-theme-choice]');
-    const themes = ['noel', 'ocean', 'sunset', 'neon', 'crystal'];
+    const themes = ['noel', 'ocean', 'sunset', 'neon', 'crystal', 'noir-or'];
 
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
