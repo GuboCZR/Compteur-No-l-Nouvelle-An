@@ -568,8 +568,13 @@
     .aphorism-track {
       display: flex;
       width: max-content;
-      animation: aphorismScroll 36s linear infinite;
+      animation: aphorismScroll 120s linear infinite;
       will-change: transform;
+    }
+
+    .aphorism-viewport:hover .aphorism-track,
+    .aphorism-viewport:focus-within .aphorism-track {
+      animation-play-state: paused;
     }
 
     .aphorism-list {
