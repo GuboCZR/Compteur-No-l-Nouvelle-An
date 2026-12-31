@@ -18,6 +18,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -34,14 +38,35 @@
       content: "";
       position: fixed;
       inset: 0;
+      z-index: 0;
       pointer-events: none;
       opacity: 0.35;
       background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px);
       background-size: 46px 46px;
     }
 
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -5vh;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: var(--size);
+      line-height: 1;
+      opacity: var(--opacity);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+      will-change: transform;
+    }
+
     .page {
       position: relative;
+      z-index: 1;
       width: min(1100px, 100%);
       margin: 0 auto;
       padding: 64px 24px;
@@ -81,10 +106,61 @@
       line-height: 1.7;
     }
 
+    .menu {
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 28px;
+      padding: 8px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(18px);
+    }
+
+    .menu-button {
+      appearance: none;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .menu-button:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .menu-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .menu-button[aria-pressed="true"] {
+      color: #0f172a;
+      background: var(--gold);
+      box-shadow: 0 8px 24px rgba(253, 230, 138, 0.25);
+    }
+
     .countdowns {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
+    }
+
+    .countdowns.single {
+      grid-template-columns: minmax(0, 720px);
+      justify-content: center;
     }
 
     .card {
@@ -203,6 +279,15 @@
       }
     }
 
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(var(--drift), 115vh, 0) rotate(360deg);
+      }
+    }
+
     @media (max-width: 420px) {
       .page {
         padding: 40px 16px;
@@ -226,13 +311,19 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card-icon {
+      .card-icon,
+      .snowflake {
         animation: none;
+      }
+
+      .snow {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <main class="page">
     <header class="hero">
       <p class="eyebrow">✦ Féerie de fin d’année ✦</p>
@@ -240,8 +331,14 @@
       <p class="intro">Deux moments magiques approchent. Prépare tes cadeaux, ton sapin et ton plus beau bonnet de fête !</p>
     </header>
 
+    <nav class="menu" aria-label="Choisir le compte à rebours">
+      <button class="menu-button" type="button" data-view="all" aria-pressed="true">✨ Les deux</button>
+      <button class="menu-button" type="button" data-view="christmas" aria-pressed="false">🎄 Noël</button>
+      <button class="menu-button" type="button" data-view="new-year" aria-pressed="false">🎆 Nouvel An</button>
+    </nav>
+
     <section class="countdowns" aria-label="Comptages avant Noël et le Nouvel An">
-      <article class="card card-christmas" id="christmas">
+      <article class="card card-christmas" id="christmas" data-card="christmas">
         <div class="card-icon" aria-hidden="true">🎄</div>
         <p class="card-kicker">Prochain rendez-vous</p>
         <h2>Noël</h2>
@@ -266,7 +363,7 @@
         </div>
       </article>
 
-      <article class="card card-new-year" id="new-year">
+      <article class="card card-new-year" id="new-year" data-card="new-year">
         <div class="card-icon" aria-hidden="true">🎆</div>
         <p class="card-kicker">Prochain rendez-vous</p>
         <h2>Nouvel An</h2>
@@ -315,6 +412,26 @@
       return { ...config, root, target: nextOccurrence(config.month, config.day) };
     });
 
+    const viewButtons = document.querySelectorAll('[data-view]');
+    const cards = document.querySelectorAll('[data-card]');
+    const countdownSection = document.querySelector('.countdowns');
+
+    function setView(view) {
+      viewButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      });
+      cards.forEach(card => {
+        card.hidden = view !== 'all' && card.dataset.card !== view;
+      });
+      countdownSection.classList.toggle('single', view !== 'all');
+    }
+
+    viewButtons.forEach(button => {
+      button.addEventListener('click', () => setView(button.dataset.view));
+    });
+
+    setView('all');
+
     function updateCounter(counter) {
       const now = new Date();
       if (counter.target.getTime() < now.getTime()) {
@@ -347,6 +464,21 @@
 
     updateAll();
     setInterval(updateAll, 1000);
+
+    const snow = document.getElementById('snow');
+
+    for (let index = 0; index < 32; index += 1) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.setProperty('--size', `${8 + Math.random() * 10}px`);
+      flake.style.setProperty('--opacity', String(0.25 + Math.random() * 0.45));
+      flake.style.setProperty('--duration', `${8 + Math.random() * 10}s`);
+      flake.style.setProperty('--delay', `${-Math.random() * 18}s`);
+      flake.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
+      snow.appendChild(flake);
+    }
   </script>
 </body>
 </html>
