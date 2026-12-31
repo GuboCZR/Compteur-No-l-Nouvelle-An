@@ -548,12 +548,77 @@
       text-transform: uppercase;
     }
 
+    .aphorisms {
+      margin-top: 32px;
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--card-radius);
+      background: var(--card-bg);
+    }
+
+    .aphorisms h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .aphorism-viewport {
+      overflow: hidden;
+    }
+
+    .aphorism-track {
+      display: flex;
+      width: max-content;
+      animation: aphorismScroll 36s linear infinite;
+      will-change: transform;
+    }
+
+    .aphorism-list {
+      display: flex;
+      gap: 16px;
+      padding-right: 16px;
+    }
+
+    .aphorism {
+      flex: 0 0 auto;
+      max-width: 420px;
+      margin: 0;
+      padding: 20px;
+      border: 1px solid var(--unit-border);
+      border-radius: var(--unit-radius);
+      background: var(--unit-bg);
+      color: var(--text);
+    }
+
+    .aphorism p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .aphorism::before {
+      content: "❝";
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
     .footer {
       margin: 32px 0 0;
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.6;
       text-align: center;
+    }
+
+    @keyframes aphorismScroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
     }
 
     @keyframes float {
@@ -708,8 +773,23 @@
       .spark,
       .champagne,
       .bubble,
-      .confetti {
+      .confetti,
+      .aphorism-track {
         animation: none;
+      }
+
+      .aphorism-track {
+        width: auto;
+        flex-wrap: wrap;
+      }
+
+      .aphorism-list {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .aphorism-list[aria-hidden="true"] {
+        display: none;
       }
 
       .snow,
@@ -808,6 +888,36 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <section class="aphorisms" aria-labelledby="aphorisms-title">
+      <h2 id="aphorisms-title">Aphorismes de fête</h2>
+      <div class="aphorism-viewport">
+        <div class="aphorism-track">
+          <div class="aphorism-list">
+            <blockquote class="aphorism"><p>« Noël est la promesse que la joie peut trouver un foyer. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Le Nouvel An est une page blanche où l’on écrit l’espérance. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Un cadeau offre un objet ; une attention offre un souvenir. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Les lumières de décembre rappellent que même les nuits les plus longues finissent. »</p></blockquote>
+            <blockquote class="aphorism"><p>« La fête commence quand le cœur fait une place à l’autre. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Le sapin se pare de lumière, le cœur se pare d’espoir. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Chaque année est une étincelle de plus dans la nuit. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Partager un repas, c’est partager un peu de soi. »</p></blockquote>
+            <blockquote class="aphorism"><p>« La neige efface les traces, pas les souvenirs. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Une étincelle suffit parfois à rallumer une année. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Les vœux sont des graines que l’on sème pour demain. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Noël unit les mains avant de réunir les tables. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Le Nouvel An ne change pas le passé, il illumine le chemin. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Un sourire offert vaut plus qu’un cadeau gardé. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Les guirlandes racontent la patience des heures qui passent. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Faire la fête, c’est se souvenir ensemble de la beauté du présent. »</p></blockquote>
+            <blockquote class="aphorism"><p>« L’espérance frappe doucement à la porte de chaque hiver. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Un vœu sincère traverse les années sans se faner. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Les étoiles de Noël guident les cœurs égarés. »</p></blockquote>
+            <blockquote class="aphorism"><p>« Bonne année : que chaque jour trouve sa lumière. »</p></blockquote>
+          </div>
+        </div>
+      </div>
     </section>
 
     <p class="footer">Échéances calculées à minuit, selon l’heure locale de ton appareil. <span aria-hidden="true">❄️</span></p>
@@ -923,6 +1033,11 @@
       flake.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
       snow.appendChild(flake);
     }
+
+    const aphorismList = document.querySelector('.aphorism-list');
+    const aphorismClone = aphorismList.cloneNode(true);
+    aphorismClone.setAttribute('aria-hidden', 'true');
+    aphorismList.parentElement.appendChild(aphorismClone);
   </script>
 </body>
 </html>
