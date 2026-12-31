@@ -208,7 +208,7 @@
 
     .character-scene {
       position: relative;
-      height: 82px;
+      height: 96px;
       margin: 20px 0 4px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -256,6 +256,69 @@
     .spark-two {
       right: 22%;
       animation-delay: -0.9s;
+    }
+
+    .champagne {
+      position: absolute;
+      bottom: 10px;
+      font-size: 2.2rem;
+      transform-origin: 50% 100%;
+    }
+
+    .champagne-christmas {
+      right: 30%;
+      animation: champagneChristmas 3.2s ease-in-out infinite;
+    }
+
+    .champagne-new-year {
+      right: 12%;
+      animation: champagneNewYear 2.6s ease-in-out infinite;
+    }
+
+    .bubble {
+      position: absolute;
+      left: 50%;
+      bottom: 80%;
+      width: 7px;
+      height: 7px;
+      border: 1px solid rgba(253, 230, 138, 0.85);
+      border-radius: 50%;
+      animation: bubbleRise 2.4s ease-in infinite;
+    }
+
+    .bubble-two {
+      left: 65%;
+      bottom: 90%;
+      width: 5px;
+      height: 5px;
+      animation-delay: -1.2s;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -12px;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall 2.8s linear infinite;
+    }
+
+    .confetti-one {
+      left: 18%;
+      background: #fde68a;
+      animation-delay: -0.6s;
+    }
+
+    .confetti-two {
+      left: 42%;
+      background: #f87171;
+      animation-delay: -1.5s;
+    }
+
+    .confetti-three {
+      right: 24%;
+      background: #60a5fa;
+      animation-delay: -2.2s;
     }
 
     .card-kicker {
@@ -397,6 +460,52 @@
       }
     }
 
+    @keyframes champagneChristmas {
+      0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(8deg);
+      }
+    }
+
+    @keyframes champagneNewYear {
+      0%, 100% {
+        transform: translateY(0) rotate(6deg) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) rotate(-10deg) scale(1.08);
+      }
+    }
+
+    @keyframes bubbleRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(12px, -46px, 0) scale(1.1);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(24px, 100px, 0) rotate(360deg);
+      }
+    }
+
     @media (max-width: 420px) {
       .page {
         padding: 40px 16px;
@@ -426,7 +535,10 @@
       .santa,
       .gift,
       .dancer,
-      .spark {
+      .spark,
+      .champagne,
+      .bubble,
+      .confetti {
         animation: none;
       }
 
@@ -462,6 +574,7 @@
         <div class="character-scene" aria-hidden="true">
           <span class="santa">🎅</span>
           <span class="gift">🎁</span>
+          <span class="champagne champagne-christmas">🍾<span class="bubble bubble-one"></span><span class="bubble bubble-two"></span></span>
         </div>
         <div class="time" role="timer" aria-live="off" aria-label="Temps restant avant Noël">
           <div class="unit">
@@ -492,6 +605,10 @@
           <span class="dancer">🕺</span>
           <span class="spark spark-one">✦</span>
           <span class="spark spark-two">✦</span>
+          <span class="champagne champagne-new-year">🍾</span>
+          <span class="confetti confetti-one"></span>
+          <span class="confetti confetti-two"></span>
+          <span class="confetti confetti-three"></span>
         </div>
         <div class="time" role="timer" aria-live="off" aria-label="Temps restant avant le Nouvel An">
           <div class="unit">
